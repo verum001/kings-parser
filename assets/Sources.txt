@@ -1,0 +1,24 @@
+King’s Parser 1.0 • bundled data
+
+Russian source (RST). Classic Synodal translation (complete Bible first published
+1876), digital RusSynodal text from Scrollmapper bible_databases, formats/json/RusSynodal.json.
+https://github.com/scrollmapper/bible_databases
+https://www2.crosswire.org/sword/copyright/ModInfoCopyright.jsp?modName=RusSynodal
+CrossWire identifies RusSynodal as public domain. Scrollmapper MIT notice enclosed.
+Selected the 66 books shared with the KJV, retaining Russian additional verses
+inside those books. Normalized whitespace. This is a digital transcription,
+not a facsimile or a new Russian translation.
+
+English destination. Classic King James Version, 66 books, 31,102 verses.
+Arul John, Bible-kjv, MIT notice enclosed. Source snapshot
+https://github.com/aruljohn/Bible-kjv/tree/a9aa4e55afbb3e095f57e4b14cd1f22c5ee8d7c9
+The repository identifies the KJV without specifying a printing. Whitespace
+normalized. Public domain in the US. UK Crown rights in the Authorized Version
+may apply separately. No claim of worldwide clearance for publication.
+
+Numbering. SIL Global, sil-machine 1.9.3, MIT notice enclosed.
+https://pypi.org/project/sil-machine/1.9.3/
+Russian Protestant rsc.vrs.txt v1.4 and English eng.vrs.txt v2.0.
+The generated lookup joins the two numbering schemes through original verse
+identifiers. The build excludes uncertain matches and count discrepancies.
+See generate.py, upstream.sha256 and README.md in the portable source.
