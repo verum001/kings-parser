@@ -91,9 +91,14 @@ final class Engine {
       }
     }
 
+    // A digit before a book and chapter starts the next reference, even without a space.
+    static final String nextBook =
+        "(?![1-4][ \\t]*+[а-яёa-z]{1,28}+\\.?[ \\t]*+[0-9]++[ \\t]*+[:：])";
     static final Pattern ref =
         Pattern.compile(
-            "(?<![а-яёa-z0-9])([0-9]?+[ \\t]{0,3}+[а-яёa-z]{1,28}+)(?:\\.)?[ \\t]*+([0-9]++)[ \\t]*+[:：][ \\t]*+([0-9]*+(?:[ \\t]*+[-–—−][ \\t]*+[0-9]*+)?(?:[ \\t]*+,[ \\t]*+[0-9]++(?:[ \\t]*+[-–—−][ \\t]*+[0-9]*+)?)*)");
+            "(?<![а-яёa-z0-9])((?:[0-9][ \\t]*+)?+[а-яёa-z]{1,28}+)(?:\\.)?[ \\t]*+([0-9]++)[ \\t]*+[:：][ \\t]*+([0-9]*+(?:[ \\t]*+[-–—−][ \\t]*+[0-9]*+)?(?:[ \\t]*+,[ \\t]*+"
+                + nextBook
+                + "[0-9]++(?:[ \\t]*+[-–—−][ \\t]*+[0-9]*+)?)*)");
 
     public void parse(String input, Result r) throws IOException {
       String s =

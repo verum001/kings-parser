@@ -59,7 +59,9 @@ with open('assets/rst.tsv','w') as f,open('assets/map.tsv','w') as m:
         dest=set().union(*(ei[i] for i in ids))
         if k[:2] in bad or len(dest)!=1 or any(len(ri[i])!=1 for i in ids):continue
         d=dest.pop()
-        if d[:2] in badK or ids!=e.get(d,{d}) or not t or not K[d]:continue
+        # In these snapshots 3 John 1:1-13 align. KJV 1:14 combines RST 1:14-15.
+        reviewed = k == d and k[:2] == ('3JN',1) and 1 <= k[2] <= 13
+        if (d[:2] in badK and not reviewed) or ids!=e.get(d,{d}) or not t or not K[d]:continue
         print(label(k),label(d),sep='\t',file=m)
 with open('assets/kjv.tsv','w') as f:
     for k,t in K.items():print(label(k),names[codes.index(k[0])].replace('Psalms','Psalm')+' '+label(k).split()[1],t,sep='\t',file=f)

@@ -1,26 +1,8 @@
-King’s Parser 1.1 verification
-8fb03651912568b4bcbea56245b608453a31e0a6591199308c2baaabde934311  KingsParser.apk
-Verifies
-Verified using v2 scheme (APK Signature Scheme v2): true
-Verified using v3 scheme (APK Signature Scheme v3): true
-package: name='offline.kings' versionCode='2' versionName='1.1' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'
-sdkVersion:'26'
-targetSdkVersion:'35'
-uses-permission: name='android.permission.WRITE_EXTERNAL_STORAGE' maxSdkVersion='28'
-launchable-activity: name='offline.kings.Main'  label='' icon=''
-uses-permission: name='android.permission.READ_EXTERNAL_STORAGE' maxSdkVersion='28'
-txt Ин. 3:16
-Пс. 22:1
-Пс. 50:3
-Пс. 9:22
-doc Ин. 3:16 Пс. 22:1 Пс. 50:3 Пс. 9:22
-docx Ин. 3:16 Пс. 22:1 Пс. 50:3 Пс. 9:22
-30 checks passed
-Robolectric Android 9 and 14 host activities with simulated storage provider and permission results
-JUnit version 4.13.2
-..
-Time: 23.527
-
-OK (2 tests)
-
-No emulator or physical device test. See README.md for coverage and manual checks.
+King’s Parser 1.2 • versionCode 3 • offline.kings
+Baseline v1.1 c7ff7e8 reproduced four numbered-book failures.
+104 host checks passed including the original 30. Exact ordered source and target keys checked with no warnings on valid cases.
+Robolectric 4.14.1 passed both API 28 and 34 flows via Main, simulated picker responses and simulated MediaStore. Checked eight exported references in order, repeat export, list recreation, open/share intents and deletion.
+Built twice with JDK 21 and Android SDK 35. Both builds signed in isolated temporary storage and verified by apksigner with matching disposable test certificate SHA-256:
+f7564e43d5936ccf59264307c062b721d40d3801129a97fad3aef05456ce749d
+This is not an owner certificate. No signed 1.2 APK included. Private owner signing and backup confirmation pending.
+No emulator, physical Android test, or actual install/update test. See SIGNING.md for migration and device checks.

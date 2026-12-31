@@ -4,3 +4,9 @@
 *.zip
 *.p12
 *.jks
+
+*.keystore
+*.pem
+*.key
+*.pfx
+.env*

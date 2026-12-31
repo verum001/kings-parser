@@ -13,7 +13,6 @@ java com.sun.tools.javac.Main -source 8 -target 8 -classpath "$api" -d "$temp/cl
 "$tools/aapt2" link -I "$api" -A assets --manifest AndroidManifest.xml -o "$temp/raw.apk" "$temp/res.zip"
 (cd "$temp/dex"; zip -q "$temp/raw.apk" classes.dex)
 "$tools/zipalign" -f -p 4 "$temp/raw.apk" "$temp/aligned.apk"
-keytool -genkeypair -keystore "$temp/test.p12" -storepass android -alias debug -keyalg RSA -keysize 2048 -validity 3650 -dname "CN=Android Debug,O=Android,C=US"
-"$tools/apksigner" sign --ks "$temp/test.p12" --ks-pass pass:android --out KingsParser.apk "$temp/aligned.apk"
-"$tools/apksigner" verify --verbose KingsParser.apk
-"$tools/aapt" dump badging KingsParser.apk | head -10
+cp "$temp/aligned.apk" KingsParser-unsigned.apk
+"$tools/aapt" dump badging KingsParser-unsigned.apk | head -10
+echo 'Unsigned build complete. Run ./sign.sh only on the key owner’s machine.'

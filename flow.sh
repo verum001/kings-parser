@@ -14,7 +14,7 @@ mkdir -p "$out/com/android/tools"
 cat > "$out/com/android/tools/test_config.properties" <<END
 android_merged_manifest=$root/AndroidManifest.xml
 android_merged_assets=$root/assets
-android_resource_apk=$root/KingsParser.apk
+android_resource_apk=$root/KingsParser-unsigned.apk
 android_custom_package=offline.kings
 android_merged_resources=$root/res
 END

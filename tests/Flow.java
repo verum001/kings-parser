@@ -28,7 +28,7 @@ public class Flow {
     int seq;
 
     public boolean onCreate() {
-      files.put("example.txt", new File("tests/example.txt"));
+      files.put("example.txt", new File("tests/numbered.txt"));
       return true;
     }
 
@@ -127,11 +127,24 @@ public class Flow {
     }
     assertTrue(a.log.getText().toString(), a.status.getText().toString().contains("Done"));
     assertEquals(1, a.rows.getChildCount());
-    assertTrue(a.log.getText().toString().contains("Saved 4"));
+    assertTrue(a.log.getText().toString().contains("Saved 8"));
     String first =
         provider.files.keySet().stream().filter(k -> !k.equals("example.txt")).findFirst().get();
     byte[] original = java.nio.file.Files.readAllBytes(provider.files.get(first).toPath());
     assertTrue(new String(original, "UTF-8").contains("Psalm 51:1 Have mercy"));
+    assertEquals(
+        java.util.Arrays.asList(
+            "John 3:16",
+            "Psalm 23:1",
+            "Psalm 51:1",
+            "Psalm 10:1",
+            "1 John 4:8",
+            "1 Corinthians 13:4",
+            "2 John 1:6",
+            "3 John 1:4"),
+        java.util.Arrays.stream(new String(original, "UTF-8").trim().split("\\n\\n"))
+            .map(line -> line.substring(0, line.indexOf(" ", line.indexOf(":"))))
+            .collect(java.util.stream.Collectors.toList()));
     a.search.performClick();
     for (int i = 0; i < 200 && a.busy; i++) {
       Thread.sleep(50);
